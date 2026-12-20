@@ -1,6 +1,7 @@
 """Run probe processes only in the lab namespaces. Keep logs off blocking pipes."""
 from contextlib import ExitStack
 import json
+import os
 from pathlib import Path
 import secrets
 import signal
@@ -59,7 +60,6 @@ class Traffic(ExitStack):
         while time.monotonic() < deadline:
             self._check(item)
             # pread does not advance the shared child write position.
-            import os
             head = os.pread(item[2 if capture else 1].fileno(), 1024, 0)
             if (b"listening on" if capture else b'{"event":"ready"}') in head:
                 return

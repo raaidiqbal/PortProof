@@ -39,6 +39,7 @@ jobs:
           sudo modprobe openvswitch
           sudo systemctl start openvswitch-switch
           make doctor
+          make shutdown-test
       - name: Reproduce and correct the stale port
         run: make demo
       - name: Check normal operation

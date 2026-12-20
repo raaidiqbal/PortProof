@@ -181,7 +181,8 @@ def render(report: dict) -> str:
 <div class="kicker {'fail' if passed != len(trials) else ''}">{_text(report['mode'])} / {heading}</div>
 <h1>Packet delivery &amp; recovery</h1><p>{note}</p>
 <dl>{stats}</dl>
-<small>Recovery figures use observed intervals only. Timeouts are counted separately.</small>
+<small>Recovery starts at verified readiness and ends at the first of ten consecutive receipts.
+Figures exclude injected faults and unobserved recoveries. Probe spacing is 10 ms.</small>
 <section><div class="head"><h2>Packet sequences</h2>
 <div class="key"><span><b></b>Received</span><span><b class="lost"></b>Missing</span>
 <span><b class="marker"></b>Guest ready</span></div></div>

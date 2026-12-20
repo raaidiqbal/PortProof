@@ -1,5 +1,6 @@
 """A measured workload, a bounded event window and an independent verdict."""
 import json
+import re
 import time
 
 from .controller import Controller, snapshot
@@ -45,13 +46,13 @@ def assess(name, evidence, tx, rx, start, ready, old, live, rules, trace):
             errors.append("Host control failed")
         if output != old["guest"] or output in live.values():
             errors.append("Programmed output is not the missing port")
-        if hit_count < count - first or "Datapath actions: drop" not in trace:
+        if hit_count != count or "Datapath actions: drop" not in trace:
             errors.append("Missing switch evidence for silent drop")
         if sent[-1]["sent_ns"] - ready < 5_000_000_000:
             raise LabError("Stale case did not observe the full five-second deadline")
     else:
         errors.extend(evidence["errors"])
-        if output != live["guest"] or "Datapath actions: drop" in trace:
+        if output != live["guest"] or not re.search(r"^Datapath actions: [0-9]+$", trace, re.M):
             errors.append("Observed guest path disagrees with the live mapping")
     if name in ("baseline", "reconcile"):
         if rules[5]["hits"] != count or rules[5]["action"] != "drop":
