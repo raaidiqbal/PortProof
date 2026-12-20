@@ -1,0 +1,54 @@
+name: PortProof verification
+
+on:
+  pull_request:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Unit and UDP loopback tests
+        run: make test
+
+  network:
+    needs: tests
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Prepare Linux kernel datapath
+        id: ovs
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends openvswitch-switch tcpdump iproute2
+          if ! modinfo openvswitch > /dev/null; then
+            sudo apt-get install -y --no-install-recommends "linux-modules-extra-$(uname -r)"
+          fi
+          sudo modprobe openvswitch
+          sudo systemctl start openvswitch-switch
+          make doctor
+      - name: Reproduce and correct the stale port
+        run: make demo
+      - name: Check normal operation
+        if: "!cancelled() && steps.ovs.outcome == 'success'"
+        run: make regression
+      - name: Preserve run evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: portproof-evidence
+          path: reports/
+          if-no-files-found: warn
+          retention-days: 14
