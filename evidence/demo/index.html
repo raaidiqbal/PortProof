@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PortProof · demo · All checks passed</title><style>
+*{box-sizing:border-box}
+:root{--ink:#132f38;--muted:#526773;--rule:#cedad8;--teal:#09776c;--rust:#a84022}
+body{background:#f8f9f6;color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0}
+main{max-width:1110px;margin:auto;padding:28px min(5%,54px) 48px}
+header,.head,.key,footer{display:flex;align-items:center;justify-content:space-between;
+ gap:6px 22px;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:36px}
+strong.brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.6px}
+.meta,.kicker,th,dt,small,footer,.badge,.num,.trace{font:13px/1.55 ui-monospace,Consolas,monospace}
+.meta,small,footer{color:var(--muted);overflow-wrap:anywhere}
+.kicker,th,dt,.badge{font-size:11px;letter-spacing:1.2px;text-transform:uppercase;font-weight:700}
+.kicker,.pass{color:var(--teal)}
+.fail,.fault,.loss{color:var(--rust)}
+h1,h2,h3,p,dd,dl{margin:0}
+h1{font:normal clamp(36px,5vw,54px)/1.12 Georgia,serif;letter-spacing:-1.5px;margin:8px 0 12px}
+p{max-width:80ch;color:var(--muted)}
+h2{font-size:20px;letter-spacing:-.45px}
+h3{font-size:17px;overflow-wrap:anywhere}
+section{margin-top:32px}
+dl{display:grid;grid-template-columns:repeat(5,1fr);background:#e6efec;
+ padding:18px 20px;gap:16px;margin-top:24px;border-top:2px solid var(--teal)}
+dt,th{color:var(--muted)}
+dd{font-size:clamp(20px,2.2vw,26px);letter-spacing:-.6px;font-weight:600;font-variant-numeric:tabular-nums}
+.key{justify-content:flex-start;color:var(--muted);font-size:12px}
+.key b{display:inline-block;width:14px;height:10px;margin-right:5px;background:var(--teal)}
+.key .lost{background:repeating-linear-gradient(-45deg,#f3d6ca 0 3px,var(--rust) 3px 5px)}
+.key .marker{background:var(--ink);width:2px;height:13px;vertical-align:middle}
+article{padding:16px 0;border-top:1px solid var(--rule);margin-top:14px;break-inside:avoid}
+.tracks{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:5px 12px;margin:11px 0}
+.tracks svg{display:block;width:100%;height:16px;min-width:0}
+.num{text-align:right;white-space:nowrap}
+.trace{font-size:12px;color:var(--muted)}
+.ledger{overflow:auto;margin:12px 0;border-block:1px solid var(--rule)}
+table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:10px 8px} th{background:#e9efed}
+td{border-top:1px solid #dde5e3;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+tr:nth-child(even){background:#f2f5f3}
+.notes td{text-align:left;white-space:normal;overflow-wrap:anywhere;color:var(--rust)}
+footer{margin-top:32px;padding-top:12px;border-top:1px solid var(--rule);font-size:12px}
+@media(max-width:760px){dl{grid-template-columns:repeat(3,1fr)}.key{gap:5px 12px}}
+@media(max-width:510px){dl{grid-template-columns:1fr 1fr}.tracks{gap:4px 6px}.meta{font-size:11px}}
+@media print{body{background:white;print-color-adjust:exact}main{padding:0}.ledger{overflow:visible}
+ th,td{padding:5px 3px;font-size:10px}tr{break-inside:avoid}}
+</style></head>
+<body><main>
+<header><strong class="brand"><svg width="32" height="28" viewBox="0 0 32 28" aria-hidden="true">
+<path d="M0 6H18L25 13H32M0 22H8L16 14" stroke="#09776c" stroke-width="4" fill="none"/>
+<path d="M18 22H32" stroke="#a84022" stroke-width="4"/></svg>PortProof</strong>
+<span class="meta">6.6.87.2-microsoft-standard-WSL2 · ovs-ofctl (Open vSwitch) 3.3.9</span></header>
+<div class="kicker ">demo / All checks passed</div>
+<h1>Packet delivery &amp; recovery</h1><p>The injected fault was detected. The controller targeted port 3 while the guest was on port 4. A matching switch rule alone cannot prove delivery.</p>
+<dl><div><dt>Trials passed</dt><dd>3 / 3</dd></div><div><dt>Median · ms</dt><dd>15.375</dd></div><div><dt>P95 · ms</dt><dd>15.375</dd></div><div><dt>Maximum · ms</dt><dd>15.375</dd></div><div><dt>Timeouts</dt><dd>0 / 1</dd></div></dl>
+<small>Recovery starts at verified readiness and ends at the first of ten consecutive receipts.
+Figures exclude injected faults and unobserved recoveries. Probe spacing is 10 ms.</small>
+<section><div class="head"><h2>Packet sequences</h2>
+<div class="key"><span><b></b>Received</span><span><b class="lost"></b>Missing</span>
+<span><b class="marker"></b>Guest ready</span></div></div>
+<small>Showing 3 of 3 trials. Each row runs from sequence 0 to the final probe.</small>
+
+    <article><div class="head"><h3>baseline</h3><span class="badge pass">Passed</span></div>
+      <div class="tracks">
+    <span class="trace">Host</span>
+    <svg role="img" aria-label="Host delivery, 0 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss0" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="1000.0000" y="1" height="14" fill="#09776c"/>
+    </svg>
+    <span class="num ">60 / 60</span>
+    <span class="trace">Guest</span>
+    <svg role="img" aria-label="Guest delivery, 0 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss1" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="1000.0000" y="1" height="14" fill="#09776c"/>
+    </svg>
+    <span class="num ">60 / 60</span></div>
+      <div class="trace">Guest port 3 · Output 3 · 60 rule hits</div>
+    </article>
+    <article><div class="head"><h3>stale</h3><span class="badge fault">Fault detected</span></div>
+      <div class="tracks">
+    <span class="trace">Host</span>
+    <svg role="img" aria-label="Host delivery, 0 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss2" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="1000.0000" y="1" height="14" fill="#09776c"/>
+    </svg>
+    <span class="num ">600 / 600</span>
+    <span class="trace">Guest</span>
+    <svg role="img" aria-label="Guest delivery, 584 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss3" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="26.6667" y="1" height="14" fill="#09776c"/><rect x="26.6667" width="973.3333" y="1" height="14" fill="url(#loss3)"/><path d="M28.3333 0v16" stroke="#fff" stroke-width="6"/><path d="M28.3333 0v16" stroke="#132f38" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="num loss">16 / 600</span></div>
+      <div class="trace">Guest port 4 · Output 3 · 600 rule hits · Ready at #17 · 0/583 delivered from #17</div>
+    </article>
+    <article><div class="head"><h3>repaired</h3><span class="badge pass">Passed</span></div>
+      <div class="tracks">
+    <span class="trace">Host</span>
+    <svg role="img" aria-label="Host delivery, 0 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss4" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="1000.0000" y="1" height="14" fill="#09776c"/>
+    </svg>
+    <span class="num ">600 / 600</span>
+    <span class="trace">Guest</span>
+    <svg role="img" aria-label="Guest delivery, 2 missing"
+         viewBox="0 0 1000 16" preserveAspectRatio="none">
+      <defs><pattern id="loss5" width="11" height="16" patternUnits="userSpaceOnUse">
+        <rect width="11" height="16" fill="#f3d6ca"/>
+        <path d="M-5 16L6 0M6 16L17 0" stroke="#a84022" stroke-width="3"/>
+      </pattern></defs><rect x="0.0000" width="26.6667" y="1" height="14" fill="#09776c"/><rect x="26.6667" width="3.3333" y="1" height="14" fill="url(#loss5)"/><rect x="30.0000" width="970.0000" y="1" height="14" fill="#09776c"/><path d="M28.3333 0v16" stroke="#fff" stroke-width="6"/><path d="M28.3333 0v16" stroke="#132f38" stroke-width="2" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <span class="num loss">598 / 600</span></div>
+      <div class="trace">Guest port 4 · Output 4 · 600 rule hits · Ready at #17 · 582/583 delivered from #17</div>
+    </article></section>
+<section><h2>Trial ledger</h2><p>Guest port assignments before and after each trial, alongside the programmed output.</p>
+<div class="ledger" role="region" aria-label="All trials" tabindex="0"><table>
+<thead><tr><th>Trial</th><th>Guest port</th><th>Output</th><th>Rule hits</th><th>Host</th>
+<th>Guest</th><th>Recovery · ms</th><th>Verdict</th></tr></thead>
+<tbody>
+    <tr><td>baseline</td><td>3 → 3</td>
+    <td class="">3</td><td>60</td>
+    <td>60/60</td><td>60/60</td>
+    <td>—</td><td><span class="badge pass">Passed</span></td></tr>
+    <tr><td>stale</td><td>3 → 4</td>
+    <td class="fault">3</td><td>600</td>
+    <td>600/600</td><td>16/600</td>
+    <td>—</td><td><span class="badge fault">Fault detected</span></td></tr>
+    <tr><td>repaired</td><td>3 → 4</td>
+    <td class="">4</td><td>600</td>
+    <td>600/600</td><td>598/600</td>
+    <td>15.375</td><td><span class="badge pass">Passed</span></td></tr></tbody></table></div>
+<small>Delivery counts show unique received sequences over probes sent. A dash means no measured interval.
+An expected fault passes only when the verification checks detect it.</small></section>
+<footer><span>PortProof / Linux network verification</span><span>Software datapath · No hardware offload measurement</span></footer>
+</main></body></html>

@@ -1,0 +1,7 @@
+OFPST_FLOW reply (OF1.3) (xid=0x2):
+ cookie=0x1, duration=6.259s, table=0, n_packets=600, n_bytes=49200, priority=100,udp,in_port=1,nw_src=192.0.2.1,nw_dst=192.0.2.2,tp_dst=45123 actions=output:2
+ cookie=0x3, duration=6.259s, table=0, n_packets=0, n_bytes=0, priority=100,udp,in_port=2,nw_src=192.0.2.2,nw_dst=192.0.2.1,tp_dst=45123 actions=output:1
+ cookie=0x5, duration=6.259s, table=0, n_packets=0, n_bytes=0, priority=100,udp,in_port=2,nw_src=192.0.2.2,nw_dst=192.0.2.3,tp_dst=45123 actions=drop
+ cookie=0x2, duration=6.026s, table=0, n_packets=600, n_bytes=49200, priority=100,udp,in_port=1,nw_src=192.0.2.1,nw_dst=192.0.2.3,tp_dst=45123 actions=output:4
+ cookie=0x4, duration=6.026s, table=0, n_packets=0, n_bytes=0, priority=100,udp,in_port=4,nw_src=192.0.2.3,nw_dst=192.0.2.1,tp_dst=45123 actions=output:1
+ cookie=0x6, duration=6.259s, table=0, n_packets=17, n_bytes=1398, priority=0 actions=drop

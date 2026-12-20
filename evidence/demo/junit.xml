@@ -1,0 +1,2 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuite name="demo" tests="3" failures="0"><testcase name="baseline" classname="portproof" /><testcase name="stale" classname="portproof" /><testcase name="repaired" classname="portproof" /></testsuite>

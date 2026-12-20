@@ -1,0 +1,11 @@
+Flow: udp,in_port=1,vlan_tci=0x0000,dl_src=00:00:00:00:00:00,dl_dst=00:00:00:00:00:00,nw_src=192.0.2.1,nw_dst=192.0.2.3,nw_tos=0,nw_ecn=0,nw_ttl=0,nw_frag=no,tp_src=0,tp_dst=45123
+
+bridge("pp4cb41536br")
+----------------------
+ 0. udp,in_port=1,nw_src=192.0.2.1,nw_dst=192.0.2.3,tp_dst=45123, priority 100, cookie 0x2
+    output:3
+     >> Nonexistent output port
+
+Final flow: unchanged
+Megaflow: recirc_id=0,eth,udp,in_port=1,nw_src=192.0.2.1,nw_dst=192.0.2.3,nw_frag=no,tp_dst=45123
+Datapath actions: drop
